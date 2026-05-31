@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPulse — GitHub Repository Health Analytics</title>
+  <meta name="description" content="Analyze any GitHub repo's health: commit frequency, bus factor, contributor activity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="icon">📊</span>
+      <span class="brand-name">DevPulse</span>
+    </div>
+    <span class="status-badge" id="statusBadge">connecting…</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Know your repository's <span class="grad">health</span></h1>
+      <p class="sub">
+        Analyze any public GitHub repo: commit frequency, contributor activity, bus factor risk, and an overall health score.
+      </p>
+
+      <form id="analyzeForm" class="analyze-form" autocomplete="off">
+        <input
+          id="ownerInput"
+          type="text"
+          placeholder="owner"
+          aria-label="Repository owner"
+          required
+        />
+        <span class="slash">/</span>
+        <input
+          id="repoInput"
+          type="text"
+          placeholder="repo"
+          aria-label="Repository name"
+          required
+        />
+        <button id="submitBtn" type="submit">
+          <span class="btn-label">Analyze</span>
+        </button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-owner="fastapi" data-repo="fastapi">fastapi/fastapi</button>
+        <button class="chip" data-owner="anthropics" data-repo="anthropic-sdk-python">anthropics/anthropic-sdk-python</button>
+        <button class="chip" data-owner="pytorch" data-repo="pytorch">pytorch/pytorch</button>
+      </div>
+      <p class="error" id="errorBox" hidden></p>
+    </section>
+
+    <section class="loading" id="loading" hidden>
+      <div class="spinner"></div>
+      <p id="loadingText">Fetching repository data…</p>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="result-head">
+        <div class="score-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="score-num"><span id="scoreNum">0</span><small>/100</small></div>
+        </div>
+        <div class="info">
+          <h2 id="repoName"></h2>
+          <a id="repoUrl" class="repo-link" href="#" target="_blank" rel="noopener"></a>
+          <div class="meta" id="meta"></div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Commits (last 30d)</div>
+          <div class="metric-value" id="commits30d">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Commits (last 7d)</div>
+          <div class="metric-value" id="commits7d">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg commits/week</div>
+          <div class="metric-value" id="avgCommits">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Contributors</div>
+          <div class="metric-value" id="contributors">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Bus factor</div>
+          <div class="metric-value" id="busFactor">—</div>
+          <div class="metric-hint">Contributors for 50% of commits</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Stars</div>
+          <div class="metric-value" id="stars">—</div>
+        </div>
+      </div>
+
+      <div class="committers-card" id="committersCard">
+        <h3>Top committers (recent 100 commits)</h3>
+        <div id="committersList"></div>
+      </div>
+
+      <div class="redo">
+        <button id="againBtn" type="button">Analyze another →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with FastAPI + GitHub API. Open source.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
